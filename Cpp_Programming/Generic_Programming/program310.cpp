@@ -1,0 +1,84 @@
+#include<iostream>
+using namespace std;
+
+
+class ArrayX
+{
+
+    private:                    
+        float *Arr;
+        int iSize;
+
+    public:
+        ArrayX(int iLength = 5)         //Parametrized constructor with default argument
+        {
+            cout<<"Inside Constructor\n";
+            iSize = iLength;
+            Arr = new float[iSize];
+        }
+
+        ~ArrayX()
+        {
+            cout<<"Inside Desturctor\n";
+            delete []Arr;
+        }
+
+        void Accept()
+        {
+            cout<<"Enter the elements :\n";
+            int iCnt = 0;
+
+            for(iCnt = 0; iCnt < iSize ; iCnt ++)
+            {
+                cin>>Arr[iCnt];
+            }
+        }
+
+        void Display()
+        {
+            cout<<"The elements are :\n";
+            int iCnt = 0;
+
+            for(iCnt = 0; iCnt < iSize ; iCnt ++)
+            {
+                cout<<Arr[iCnt]<<"\n";
+            }
+        }
+
+        float Maximum()
+        {
+            float fMax = 0;
+            int iCnt = 0;
+
+            fMax = Arr[0];
+
+            for(iCnt = 0; iCnt < iSize ; iCnt++)
+            {
+                 if(Arr[iCnt] > fMax)
+                {
+                      fMax = Arr[iCnt];
+                }
+      
+            }
+
+             return fMax;
+
+        }
+};
+
+
+int main()
+{
+
+    ArrayX aobj(5);
+    
+    aobj.Accept();
+    aobj.Display();
+
+    float fRet = 0;
+
+    fRet= aobj.Maximum();
+    cout<<"Maximum is :"<<fRet<<"\n";
+
+    return 0;
+}
